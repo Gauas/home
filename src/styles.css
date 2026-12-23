@@ -1457,10 +1457,133 @@ html[data-locale="ja"] .services-intro h2 { font-size: 30px; }
 .care-section ul { margin: 0; padding: 0; border-top: 1px solid #ffffff2c; list-style: none; }
 .care-section li { padding: 20px 0; border-bottom: 1px solid #ffffff2c; color: #c6d1d6; font-size: var(--type-body-lg); }
 .not-found { min-height: 100vh; padding-top: 62px; background: #f4f6f4; }
-.not-found > section { padding-block: 150px; }
+.not-found > section { padding-block: 110px; }
 .not-found h1 { max-width: 800px; margin-top: 25px; font-size: clamp(58px, 7vw, 105px); font-weight: 520; letter-spacing: -.07em; line-height: .93; }
 .not-found section > p:not(.eyebrow) { margin-top: 24px; color: var(--body); font-size: var(--type-body-lg); }
 .not-found .lime-button { margin-top: 35px; }
+
+/* From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/new-cougar-63
+   MIT License, Copyright (c) preet_7613 (Preet) */
+.not-found-face {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 32px;
+  background: transparent;
+  color: #1a1a1a;
+}
+
+.not-found-face__svg {
+  width: 200px;
+}
+
+.not-found-face__eyes,
+.not-found-face__eye-lid,
+.not-found-face__mouth-left,
+.not-found-face__mouth-right,
+.not-found-face__nose,
+.not-found-face__pupil {
+  animation: not-found-eyes 1s 0.3s forwards;
+}
+
+.not-found-face__eye-lid,
+.not-found-face__pupil {
+  animation-duration: 4s;
+  animation-delay: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.not-found-face__eye-lid {
+  animation-name: not-found-eye-lid;
+}
+
+.not-found-face__mouth-left {
+  animation-name: not-found-mouth-left;
+}
+
+.not-found-face__mouth-right {
+  animation-name: not-found-mouth-right;
+}
+
+.not-found-face__nose {
+  animation-name: not-found-nose;
+}
+
+.not-found-face__pupil {
+  animation-name: not-found-pupil;
+}
+
+@keyframes not-found-eye-lid {
+  0%,
+  40%,
+  45%,
+  100% {
+    transform: translateY(0);
+  }
+  42.5% {
+    transform: translateY(17.5px);
+  }
+}
+
+@keyframes not-found-eyes {
+  from {
+    transform: translateY(112.5px);
+  }
+  to {
+    transform: translateY(15px);
+  }
+}
+
+@keyframes not-found-pupil {
+  0%,
+  37.5%,
+  40%,
+  45%,
+  87.5%,
+  100% {
+    stroke-dashoffset: 0;
+    transform: translate(0, 0);
+  }
+  12.5%,
+  25%,
+  62.5%,
+  75% {
+    transform: translate(-35px, 0);
+  }
+  42.5% {
+    stroke-dashoffset: 35;
+    transform: translate(0, 17.5px);
+  }
+}
+
+@keyframes not-found-mouth-left {
+  from,
+  50% {
+    stroke-dashoffset: -102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes not-found-mouth-right {
+  from,
+  50% {
+    stroke-dashoffset: 102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes not-found-nose {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0, 22.5px);
+  }
+}
 
 .ai-products { padding: 110px 0; }
 .ai-products .container > div:last-child { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 65px; border-top: 1px solid #ffffff2d; }

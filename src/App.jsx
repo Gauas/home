@@ -1,8 +1,9 @@
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { CookieConsent } from "./components/common/CookieConsent";
+import { SmoothCursor } from "./components/common/SmoothCursor";
 import { AiIntegrationPage } from "./components/ai/AiIntegrationPage";
 import { ServicePage } from "./components/services/ServicePage";
-import { HeroSection } from "./components/home/HeroSection";
+import { HomeRebrand } from "./components/home/HomeRebrand";
 import { ServicesSection } from "./components/home/ServicesSection";
 import { WhyGauasSection } from "./components/home/WhyGauasSection";
 import { StatsSection } from "./components/home/StatsSection";
@@ -23,7 +24,7 @@ import { servicePages } from "./data/content";
 import { PAGE_METADATA } from "./config/metadata";
 
 function HomePage() {
-  return <><a className="skip" href="#main">Skip to content</a><Header /><main id="main"><HeroSection translations={en.hero} /><ServicesSection /><WhyGauasSection /><StatsSection /><FinalCta /></main><Footer /></>;
+  return <HomeRebrand />;
 }
 
 export default function App() {
@@ -49,5 +50,5 @@ export default function App() {
     <Route path="/terms" element={<LegalPage policyKey="terms" />} />
     <Route path="/cookies" element={<LegalPage policyKey="cookies" />} />
     <Route path="*" element={<NotFoundPage />} />
-  </Routes></ContactModalProvider><CookieConsent /></>;
+  </Routes></ContactModalProvider><CookieConsent /><SmoothCursor /></>;
 }

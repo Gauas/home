@@ -16,6 +16,7 @@
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "^7.18.3",
+    "three": "^0.188.0",
     "vite": "latest"
   },
   "devDependencies": {

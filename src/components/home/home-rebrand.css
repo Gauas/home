@@ -1,0 +1,1132 @@
+/* ==========================================================================
+   GAUAS — V2 Institutional Modernism / Swiss Editorial Design System
+   Monochrome foundation: Ink, Carbon, Graphite, Neutral, Concrete, Paper, White
+   ========================================================================== */
+
+.home-rebrand {
+  --gr-ink: #0a0a0a;
+  --gr-carbon: #1c1c1c;
+  --gr-graphite: #444444;
+  --gr-secondary: #595959;
+  --gr-neutral: #888888;
+  --gr-concrete: #e5e5e3;
+  --gr-paper: #f5f5f3;
+  --gr-white: #ffffff;
+
+  --gr-max-width: 1380px;
+  --gr-gutter: clamp(20px, 4vw, 56px);
+  --gr-radius: 2px;
+  --gr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background-color: var(--gr-paper);
+  color: var(--gr-ink);
+  font-family: "Inter", "Geist", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.home-rebrand *,
+.home-rebrand *::before,
+.home-rebrand *::after {
+  box-sizing: border-box;
+}
+
+.home-rebrand :focus-visible {
+  outline: 2px solid var(--gr-ink);
+  outline-offset: 3px;
+}
+
+.gr-section--ink :focus-visible,
+.gr-hero :focus-visible,
+.gr-footer :focus-visible,
+.gr-header--dark :focus-visible {
+  outline-color: var(--gr-paper);
+}
+
+.gr-container {
+  width: min(calc(100% - (var(--gr-gutter) * 2)), var(--gr-max-width));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Brand Lockup (Untouched SVG mark + Wordmark)
+   ========================================================================== */
+.gr-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gr-brand-wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.gr-brand-lockup--light {
+  color: var(--gr-paper);
+}
+
+.gr-brand-lockup--dark {
+  color: var(--gr-ink);
+}
+
+/* ==========================================================================
+   Navigation (Compact, Adaptive, Institutional)
+   ========================================================================== */
+.gr-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 64px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.gr-header--dark {
+  background: rgba(10, 10, 10, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--gr-paper);
+}
+
+.gr-header--light {
+  background: #f5f5f3;
+  border-bottom: 1px solid var(--gr-concrete);
+  color: var(--gr-ink);
+}
+
+.gr-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.gr-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.gr-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.gr-nav > a,
+.gr-nav-trigger {
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.gr-header--dark .gr-nav > a,
+.gr-header--dark .gr-nav-trigger {
+  color: rgba(245, 245, 243, 0.78);
+}
+
+.gr-header--dark .gr-nav > a:hover,
+.gr-header--dark .gr-nav-trigger:hover {
+  color: var(--gr-paper);
+}
+
+.gr-header--light .gr-nav > a,
+.gr-header--light .gr-nav-trigger {
+  color: var(--gr-graphite);
+}
+
+.gr-header--light .gr-nav > a:hover,
+.gr-header--light .gr-nav-trigger:hover {
+  color: var(--gr-ink);
+}
+
+/* Products dropdown */
+.gr-nav-dropdown {
+  position: relative;
+}
+
+.gr-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -12px;
+  min-width: 248px;
+  background: var(--gr-white);
+  border: 1px solid var(--gr-concrete);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s var(--gr-ease), visibility 0.18s;
+}
+
+.gr-dropdown-panel.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.gr-dropdown-panel a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  color: var(--gr-ink);
+  text-decoration: none;
+  border-radius: var(--gr-radius);
+  transition: background-color 0.14s ease;
+}
+
+.gr-dropdown-panel a:hover {
+  background: var(--gr-paper);
+}
+
+.gr-dropdown-panel strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gr-dropdown-panel span {
+  font-size: 12px;
+  color: var(--gr-secondary);
+}
+
+.gr-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.home-rebrand .gr-nav-cta.lime-button {
+  min-height: 0;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--gr-radius);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.home-rebrand .gr-nav-cta--light.lime-button {
+  background: var(--gr-paper);
+  color: var(--gr-ink);
+  border: 1px solid var(--gr-paper);
+}
+
+.home-rebrand .gr-nav-cta--light.lime-button:hover {
+  background: var(--gr-white);
+  transform: none;
+}
+
+.home-rebrand .gr-nav-cta--dark.lime-button {
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+  border: 1px solid var(--gr-ink);
+}
+
+.home-rebrand .gr-nav-cta--dark.lime-button:hover {
+  background: var(--gr-carbon);
+  transform: none;
+}
+
+.home-rebrand .gr-menu-toggle.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--gr-radius);
+  color: inherit;
+}
+
+.home-rebrand .gr-header--light .gr-menu-toggle.menu-button {
+  border-color: var(--gr-concrete);
+}
+
+/* Mobile drawer */
+.gr-mobile-nav {
+  position: fixed;
+  inset: 64px 0 0 0;
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+  padding: 32px var(--gr-gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.gr-mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gr-mobile-nav a {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--gr-paper);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.home-rebrand .gr-mobile-nav .gr-btn-light.lime-button {
+  margin-top: 12px;
+  align-self: flex-start;
+  background: var(--gr-paper);
+  color: var(--gr-ink);
+  border: 1px solid var(--gr-paper);
+  border-radius: var(--gr-radius);
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.gr-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  background: var(--gr-paper);
+  color: var(--gr-ink);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--gr-paper);
+  border-radius: var(--gr-radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.gr-btn-light:hover {
+  background: var(--gr-white);
+}
+
+.gr-btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  background: transparent;
+  color: var(--gr-paper);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(245, 245, 243, 0.28);
+  border-radius: var(--gr-radius);
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.gr-btn-ghost-light:hover {
+  border-color: var(--gr-paper);
+  background: rgba(245, 245, 243, 0.06);
+}
+
+.gr-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--gr-ink);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--gr-ink);
+  border-radius: var(--gr-radius);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gr-btn-outline-dark:hover {
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+}
+
+/* ==========================================================================
+   Hero — Unified Architectural Stage + Procedural Logo-Derived Motion
+   ========================================================================== */
+.gr-hero {
+  position: relative;
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+  min-height: clamp(600px, 82vh, 800px);
+  padding: 124px 0 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.gr-hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gr-hero-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gr-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.94) 0%,
+    rgba(10, 10, 10, 0.78) 42%,
+    rgba(10, 10, 10, 0.15) 74%,
+    rgba(10, 10, 10, 0.08) 100%
+  );
+}
+
+.gr-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(24px, 4vh, 48px);
+}
+
+.gr-hero-copy {
+  max-width: 680px;
+}
+
+.gr-hero-title {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--gr-paper);
+  margin: 0 0 22px;
+}
+
+.gr-hero-desc {
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.5;
+  color: rgba(245, 245, 243, 0.74);
+  max-width: 48ch;
+  margin: 0 0 34px;
+}
+
+.gr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.gr-hero-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.gr-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(245, 245, 243, 0.72);
+  background: rgba(10, 10, 10, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--gr-radius);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.gr-motion-toggle:hover {
+  color: var(--gr-paper);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* 24s seamless modular choreography of the 3 GAUAS logo shapes */
+.gr-hero.is-animating .gr-mod--1 {
+  animation: grMod1 24s var(--gr-ease) infinite;
+}
+
+.gr-hero.is-animating .gr-mod--2 {
+  animation: grMod2 24s var(--gr-ease) infinite;
+}
+
+.gr-hero.is-animating .gr-mod--3 {
+  animation: grMod3 24s var(--gr-ease) infinite;
+}
+
+.gr-hero.is-animating .gr-field-block--a {
+  animation: grFieldPulse 16s ease-in-out infinite;
+}
+
+.gr-hero.is-animating .gr-field-block--b {
+  animation: grFieldPulse 16s ease-in-out -5s infinite;
+}
+
+.gr-hero.is-paused .gr-mod,
+.gr-hero.is-paused .gr-field-block {
+  animation-play-state: paused;
+}
+
+@keyframes grMod1 {
+  0%, 16% { transform: translate(0px, 0px); }
+  28%, 44% { transform: translate(-22px, -14px); }
+  56%, 72% { transform: translate(16px, -14px); }
+  86%, 100% { transform: translate(0px, 0px); }
+}
+
+@keyframes grMod2 {
+  0%, 16% { transform: translate(0px, 0px); }
+  28%, 44% { transform: translate(-12px, 12px); }
+  56%, 72% { transform: translate(-26px, 0px); }
+  86%, 100% { transform: translate(0px, 0px); }
+}
+
+@keyframes grMod3 {
+  0%, 16% { transform: translate(0px, 0px); }
+  28%, 44% { transform: translate(20px, 14px); }
+  56%, 72% { transform: translate(16px, -10px); }
+  86%, 100% { transform: translate(0px, 0px); }
+}
+
+@keyframes grFieldPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+
+/* ==========================================================================
+   Our Products — Horizontal Infinite Carousel
+   ========================================================================== */
+.gr-products-section {
+  background: var(--gr-paper);
+  padding: clamp(64px, 7vw, 96px) 0 clamp(64px, 7vw, 100px);
+  border-bottom: 1px solid var(--gr-concrete);
+  overflow: hidden;
+}
+
+.gr-products-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.gr-section-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  color: var(--gr-ink);
+  margin: 0;
+}
+
+.gr-section-title--light {
+  color: var(--gr-paper);
+}
+
+.gr-carousel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.gr-carousel-counter {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--gr-graphite);
+  letter-spacing: 0.04em;
+}
+
+.gr-carousel-progress {
+  width: 96px;
+  height: 2px;
+  background: var(--gr-concrete);
+  overflow: hidden;
+  position: relative;
+}
+
+.gr-carousel-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--gr-ink);
+  transform-origin: left center;
+  animation: grCarouselProgress 5000ms linear forwards;
+}
+
+.gr-carousel-progress-fill.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes grCarouselProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.gr-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gr-carousel-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gr-ink);
+  background: transparent;
+  color: var(--gr-ink);
+  border-radius: var(--gr-radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gr-carousel-btn:hover {
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+}
+
+/* Carousel Track Geometry:
+   Left edge clips cleanly at container alignment; right edge bleeds to viewport.
+   Desktop: ~3.2 cards visible
+   Tablet: ~2.2 cards visible
+   Mobile: ~1.15 cards visible */
+/* Product carousel styles live in ProductCarousel.css */
+
+.gr-product-meta {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.gr-product-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gr-product-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--gr-ink);
+  margin: 0;
+}
+
+.gr-product-cat {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gr-secondary);
+}
+
+.gr-product-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gr-graphite);
+  margin: 0;
+  flex: 1;
+}
+
+.gr-product-action {
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--gr-concrete);
+}
+
+.gr-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gr-ink);
+  text-decoration: none;
+}
+
+.gr-inline-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gr-products-footer {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gr-view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gr-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gr-ink);
+  padding-bottom: 3px;
+}
+
+/* ==========================================================================
+   Shared Sections
+   ========================================================================== */
+.gr-section {
+  padding: clamp(64px, 7.5vw, 104px) 0;
+}
+
+.gr-section--paper {
+  background: var(--gr-paper);
+  border-bottom: 1px solid var(--gr-concrete);
+}
+
+.gr-section--white {
+  background: var(--gr-white);
+  border-bottom: 1px solid var(--gr-concrete);
+}
+
+.gr-section--ink {
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+}
+
+.gr-section-intro {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gr-graphite);
+  margin: 18px 0 0;
+  max-width: 40ch;
+}
+
+/* ==========================================================================
+   Ecosystem Overview (CERT / ISIA Modular Asymmetric Grid)
+   ========================================================================== */
+.gr-eco-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.gr-eco-lead {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+}
+
+.gr-eco-emblem {
+  margin-top: 36px;
+}
+
+.gr-eco-matrix {
+  grid-column: 5 / span 8;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--gr-concrete);
+  border-left: 1px solid var(--gr-concrete);
+}
+
+.gr-eco-cell {
+  padding: 28px;
+  background: var(--gr-white);
+  border-right: 1px solid var(--gr-concrete);
+  border-bottom: 1px solid var(--gr-concrete);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gr-eco-cell-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  color: var(--gr-ink);
+  margin: 0;
+}
+
+.gr-eco-cell-desc {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--gr-graphite);
+  margin: 0;
+  flex: 1;
+}
+
+/* ==========================================================================
+   Infrastructure (High-Contrast Ink Band)
+   ========================================================================== */
+.gr-infra-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.gr-infra-header {
+  grid-column: 1 / span 4;
+}
+
+.gr-infra-intro {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(245, 245, 243, 0.72);
+  margin: 18px 0 0;
+}
+
+.gr-infra-list {
+  grid-column: 5 / span 8;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gr-infra-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  align-items: baseline;
+}
+
+.gr-infra-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gr-paper);
+  margin: 0;
+}
+
+.gr-infra-detail {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(245, 245, 243, 0.72);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Research & Labs
+   ========================================================================== */
+.gr-labs-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.gr-labs-intro {
+  grid-column: 1 / span 4;
+}
+
+.gr-labs-list {
+  grid-column: 5 / span 8;
+  border-top: 1px solid var(--gr-concrete);
+}
+
+.gr-lab-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--gr-concrete);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-lab-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gr-lab-name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--gr-ink);
+  margin: 0;
+}
+
+.gr-lab-stage {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gr-secondary);
+  white-space: nowrap;
+}
+
+.gr-lab-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--gr-graphite);
+  margin: 0;
+  max-width: 64ch;
+}
+
+/* ==========================================================================
+   Services (Secondary, Compact)
+   ========================================================================== */
+.gr-services-section {
+  padding: clamp(52px, 6vw, 76px) 0;
+}
+
+.gr-services-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
+}
+
+.gr-services-copy {
+  grid-column: 1 / span 9;
+}
+
+.gr-services-heading {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--gr-ink);
+  margin: 0 0 10px;
+}
+
+.gr-services-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gr-graphite);
+  max-width: 64ch;
+  margin: 0 0 18px;
+}
+
+.gr-services-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.gr-service-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gr-ink);
+  text-decoration: none;
+}
+
+.gr-service-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gr-services-action {
+  grid-column: 10 / span 3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Institutional Footer
+   ========================================================================== */
+.gr-footer {
+  background: var(--gr-ink);
+  color: var(--gr-paper);
+  padding: 64px 0 36px;
+}
+
+.gr-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gr-footer-brand {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gr-footer-brand p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gr-neutral);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.gr-footer-col {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gr-footer-col h3 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gr-neutral);
+  margin: 0 0 4px;
+}
+
+.gr-footer-col a {
+  font-size: 14px;
+  color: rgba(245, 245, 243, 0.86);
+  text-decoration: none;
+}
+
+.gr-footer-col a:hover {
+  color: var(--gr-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gr-footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--gr-neutral);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024px Tablet, 768px Tablet, 390/360px Mobile)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .gr-carousel-viewport {
+    --slide-width: clamp(300px, 41vw, 390px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .gr-eco-lead,
+  .gr-eco-matrix,
+  .gr-infra-header,
+  .gr-infra-list,
+  .gr-labs-intro,
+  .gr-labs-list,
+  .gr-services-copy,
+  .gr-services-action {
+    grid-column: 1 / -1;
+  }
+
+  .gr-eco-emblem {
+    display: none;
+  }
+
+  .gr-services-action {
+    justify-content: flex-start;
+  }
+
+  .gr-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .gr-footer-col {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .gr-nav,
+  .gr-header-actions {
+    display: none;
+  }
+
+  .home-rebrand .gr-menu-toggle.menu-button {
+    display: inline-flex;
+  }
+
+  .gr-hero {
+    min-height: 540px;
+    padding: 108px 0 48px;
+  }
+
+  .gr-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.65) 0%,
+      rgba(10, 10, 10, 0.88) 55%,
+      rgba(10, 10, 10, 0.96) 100%
+    );
+  }
+
+  .gr-products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .gr-carousel-viewport {
+    --slide-gap: 16px;
+    --slide-width: 81vw;
+  }
+
+  .gr-eco-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .gr-infra-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .gr-lab-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gr-footer-col {
+    grid-column: span 6;
+  }
+
+  .gr-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-hero.is-animating .gr-mod,
+  .gr-hero.is-animating .gr-field-block,
+  .gr-carousel-progress-fill {
+    animation: none !important;
+  }
+
+  .gr-carousel-track.is-animated,
+  .gr-product-visual img,
+  .gr-product-visual .gr-brand-plate {
+    transition: none !important;
+  }
+}
