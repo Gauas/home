@@ -5,12 +5,22 @@ const City = lazy(() => import("../../clusterium/City"));
 const PREVIEW_NAMES = new Set(["postgres-0", "redis-0", "kafka-0", "rabbitmq-0", "minio-0"]);
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
+function CardSkeleton() {
+  return (
+    <div className="gr-card-skeleton" aria-hidden="true">
+      <div className="gr-skeleton gr-skeleton--blueprint" />
+    </div>
+  );
+}
+
 function Poster() {
   return (
     <div className="gr-blueprint-poster">
       <img
-        src="/assets/products/clusterium-island.webp"
+        src="/assets/products/clusterium-hero.webp"
         alt="Clusterium 3D Kubernetes island preview"
+        loading="lazy"
+        decoding="async"
         draggable="false"
       />
     </div>
@@ -110,7 +120,7 @@ export function ClusteriumBlueprintCard() {
 
       <div className="gr-blueprint-stage" aria-hidden="true">
         {mounted && !reduced ? (
-          <Suspense fallback={<Poster />}>
+          <Suspense fallback={<CardSkeleton />}>
             <City
               presentation="blueprint"
               autoOrbit={visible}

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight } from "lucide-react";
 import { HERO_VIDEO_SOURCES } from "../../config/site";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -82,7 +81,6 @@ export function HeroBrandStage() {
           <div className="gr-hero-actions">
             <a className="gr-btn-light" href="#products">
               Explore products
-              <ArrowDownRight size={16} aria-hidden="true" />
             </a>
             <a className="gr-btn-ghost-light" href="#ecosystem">
               Ecosystem

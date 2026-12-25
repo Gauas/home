@@ -1,7 +1,7 @@
 export const PAGE_METADATA = {
   "/": { title: "GAUAS | Software, Infrastructure & Research", description: "Gauas is an independent technology ecosystem developing software products, infrastructure and research projects." },
   "/product": { title: "Products | GAUAS", description: "Explore digital products created and operated by GAUAS." },
-  "/about": { title: "About GAUAS | Software Product Studio", description: "GAUAS is a software product studio in Da Nang, Vietnam, building web, mobile, backend, infrastructure, and AI-powered products." },
+  "/about": { title: "About | GAUAS", description: "Gauas is an independent technology ecosystem based in Da Nang, Vietnam, developing software products, infrastructure and research projects." },
   "/website": { title: "Web Development Services | GAUAS", description: "Fast, responsive marketing websites and production web applications built around real business goals." },
   "/mobile-application": { title: "Mobile Application Development | GAUAS", description: "Focused iOS and Android products connected to real backend systems and business workflows." },
   "/tools": { title: "Internal Tools Development | GAUAS", description: "Operations dashboards, admin systems, workflow automation, and internal tools shaped around how your team works." },

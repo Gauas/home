@@ -1,13 +1,21 @@
 .gr-products-split {
   display: grid;
-  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-  gap: 44px;
-  align-items: start;
-  margin-left: max(var(--gr-gutter), calc((100vw - var(--gr-max-width)) / 2));
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: stretch;
 }
 
 .gr-products-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   padding-top: 4px;
+  padding-bottom: 58px;
+}
+
+.gr-products-aside-top {
+  display: flex;
+  flex-direction: column;
 }
 
 .gr-products-display-title {
@@ -27,11 +35,29 @@
   max-width: 24ch;
 }
 
+.gr-products-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 32px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--gr-ink);
+  text-decoration: none;
+  width: fit-content;
+  transition: opacity 200ms ease, gap 200ms ease;
+}
+
+.gr-products-explore-link:hover {
+  opacity: 0.7;
+  gap: 9px;
+}
+
 .gr-split-nav {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .gr-split-nav-btn {
@@ -64,8 +90,8 @@
 }
 
 .gr-products-split .gr-carousel-viewport {
-  --slide-gap: 20px;
-  --slide-width: clamp(360px, 38vw, 480px);
+  --slide-gap: 24px;
+  --slide-width: calc((100% - var(--slide-gap)) / 2);
   margin: 0;
   overflow: hidden;
   cursor: grab;
@@ -222,16 +248,15 @@
   .gr-products-split {
     grid-template-columns: 1fr;
     gap: 28px;
-    margin-left: var(--gr-gutter);
   }
 
   .gr-products-aside {
-    padding-right: var(--gr-gutter);
+    padding-bottom: 0;
   }
 
   .gr-products-split .gr-carousel-viewport {
     --slide-gap: 16px;
-    --slide-width: 82vw;
+    --slide-width: 100%;
   }
 
   .gr-split-card__frame {
