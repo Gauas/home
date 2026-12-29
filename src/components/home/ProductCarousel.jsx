@@ -34,6 +34,25 @@ export const ECOSYSTEM_PRODUCTS = [
     ],
   },
   {
+    id: "clawen",
+    name: "Clawen",
+    category: "AI Workspace",
+    description:
+      "A desktop workspace for AI agents. Coordinate your team, chat with local AI coding providers, and follow task activity in a visual office.",
+    href: "https://clawen.gauas.com",
+    external: true,
+    icon: "/assets/products/clawen-icon.png",
+    preview: "/assets/products/clawen-showcase.webp",
+    previewAlt: "Clawen's six cat agent mascots from the onboarding screen",
+    authors: [
+      {
+        name: "tnqbao",
+        avatar: "/assets/avatars/tnqbao.png",
+        href: "https://github.com/tnqbao",
+      },
+    ],
+  },
+  {
     id: "upcoming-02",
     name: "Upcoming 02",
     category: "Research & Labs",
@@ -200,6 +219,16 @@ export function ProductCarousel() {
                   >
                     {product.isBlueprint ? (
                       <ClusteriumBlueprintCard />
+                    ) : product.preview ? (
+                      <img
+                        className="gr-product-ref-preview"
+                        src={product.preview}
+                        alt={product.previewAlt}
+                        width="1200"
+                        height="750"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <ProductBrandPlate variant={product.plateVariant} />
                     )}

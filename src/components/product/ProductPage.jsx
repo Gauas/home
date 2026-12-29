@@ -1,4 +1,4 @@
-import { ArrowUpRight, Link2, Search, Zap } from "lucide-react";
+import { ArrowUpRight, Link2, Search, Zap, Users, MessageSquare, Monitor } from "lucide-react";
 import { PageShell } from "../common/PageShell";
 
 const PRODUCTS = [
@@ -9,10 +9,29 @@ const PRODUCTS = [
     description: "A job search platform that collects job openings directly from company career pages, helping you search, filter, and discover new opportunities faster.",
     logo: "/assets/products/hunterjob.png",
     preview: "/assets/products/hunterjob-showcase.webp",
+    previewAlt: "HunterJob job search interface",
+    previewWidth: 860,
+    previewHeight: 548,
     features: [
       { title: "Direct from company sources", copy: "Job openings are collected from official career pages.", icon: Link2 },
       { title: "Updated daily", copy: "Automatically crawl and detect new opportunities.", icon: Zap },
       { title: "Search smarter", copy: "Find the right jobs with filters and AI-powered recommendations (in development).", icon: Search },
+    ],
+  },
+  {
+    name: "Clawen",
+    url: "https://clawen.gauas.com",
+    category: "AI WORKSPACE",
+    description: "A desktop workspace for AI agents on Linux and Windows. Bring your coding providers, conversations, and agent team into one visual workspace. Explore the current development preview.",
+    logo: "/assets/products/clawen-icon.png",
+    preview: "/assets/products/clawen-showcase.webp",
+    previewAlt: "Clawen's six cat agent mascots from the onboarding screen",
+    previewWidth: 1200,
+    previewHeight: 750,
+    features: [
+      { title: "Coordinate your AI team", copy: "Plan and review tasks with a team of specialized agents.", icon: Users },
+      { title: "Work with local AI providers", copy: "Chat with installed Codex and Claude Code CLIs using your existing setup.", icon: MessageSquare },
+      { title: "See work in a visual office", copy: "Follow agent activity and task progress in a dedicated desktop workspace.", icon: Monitor },
     ],
   },
 ];
@@ -42,7 +61,7 @@ export function ProductPage() {
               </div>
               <div className="product-actions"><a className="dark-button" href={product.url} target="_blank" rel="noreferrer">Visit {product.name}<ArrowUpRight size={16} aria-hidden="true" /></a><a href={product.url} target="_blank" rel="noreferrer">Learn more</a></div>
             </div>
-            <a className="product-preview" href={product.url} target="_blank" rel="noreferrer" aria-label={`Open ${product.name}`}><img src={product.preview} width="860" height="548" alt={`${product.name} job search interface`} /></a>
+            <a className="product-preview" href={product.url} target="_blank" rel="noreferrer" aria-label={`Open ${product.name}`}><img src={product.preview} width={product.previewWidth} height={product.previewHeight} alt={product.previewAlt} /></a>
           </section>
         ))}
       </div>
