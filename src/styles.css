@@ -1770,7 +1770,7 @@ html[data-locale="ja"] .services-intro h2 { font-size: 30px; }
 .product-actions .dark-button { min-width: 196px; gap: 9px; }
 .product-actions > a:last-child { padding-bottom: 4px; border-bottom: 1px solid var(--ink); font-size: var(--type-ui); font-weight: 650; }
 .product-preview { align-self: start; overflow: hidden; border: 1px solid #dce5e9; border-radius: 12px; background: #fff; box-shadow: 0 23px 55px #06152117; }
-.product-preview img { width: 100%; height: auto; }
+.product-preview img, .product-preview video { display: block; width: 100%; height: auto; }
 
 .studio-approach { display: grid; grid-template-columns: .82fr 1.18fr; gap: 110px; padding-block: 120px; }
 .studio-approach > div:first-child h2 { max-width: 610px; margin-top: 24px; font-size: clamp(54px, 5.6vw, 86px); font-weight: 520; letter-spacing: -.07em; line-height: .94; }

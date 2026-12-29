@@ -1,3 +1,4 @@
+import { ProductVideo } from "../common/ProductVideo";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ClusteriumBlueprintCard } from "./ClusteriumBlueprintCard";
@@ -43,7 +44,8 @@ export const ECOSYSTEM_PRODUCTS = [
     external: true,
     icon: "/assets/products/clawen-icon.png",
     preview: "/assets/products/clawen-showcase.webp",
-    previewAlt: "Clawen's six cat agent mascots from the onboarding screen",
+    video: "/assets/products/clawen-showcase.mp4",
+    previewAlt: "Clawen desktop AI workspace, visual agent office and six animated team mascots",
     authors: [
       {
         name: "tnqbao",
@@ -219,6 +221,15 @@ export function ProductCarousel() {
                   >
                     {product.isBlueprint ? (
                       <ClusteriumBlueprintCard />
+                    ) : product.video ? (
+                      <ProductVideo
+                        className="gr-product-ref-preview"
+                        src={product.video}
+                        poster={product.preview}
+                        alt={product.previewAlt}
+                        width={1200}
+                        height={750}
+                      />
                     ) : product.preview ? (
                       <img
                         className="gr-product-ref-preview"

@@ -1,3 +1,4 @@
+import { ProductVideo } from "../common/ProductVideo";
 import { ArrowUpRight, Link2, Search, Zap, Users, MessageSquare, Monitor } from "lucide-react";
 import { PageShell } from "../common/PageShell";
 
@@ -25,7 +26,8 @@ const PRODUCTS = [
     description: "A desktop workspace for AI agents on Linux and Windows. Bring your coding providers, conversations, and agent team into one visual workspace. Explore the current development preview.",
     logo: "/assets/products/clawen-icon.png",
     preview: "/assets/products/clawen-showcase.webp",
-    previewAlt: "Clawen's six cat agent mascots from the onboarding screen",
+    video: "/assets/products/clawen-showcase.mp4",
+    previewAlt: "Clawen desktop AI workspace, visual agent office and six animated team mascots",
     previewWidth: 1200,
     previewHeight: 750,
     features: [
@@ -61,7 +63,7 @@ export function ProductPage() {
               </div>
               <div className="product-actions"><a className="dark-button" href={product.url} target="_blank" rel="noreferrer">Visit {product.name}<ArrowUpRight size={16} aria-hidden="true" /></a><a href={product.url} target="_blank" rel="noreferrer">Learn more</a></div>
             </div>
-            <a className="product-preview" href={product.url} target="_blank" rel="noreferrer" aria-label={`Open ${product.name}`}><img src={product.preview} width={product.previewWidth} height={product.previewHeight} alt={product.previewAlt} /></a>
+            <a className="product-preview" href={product.url} target="_blank" rel="noreferrer" aria-label={`Open ${product.name}`}>{product.video ? <ProductVideo src={product.video} poster={product.preview} width={product.previewWidth} height={product.previewHeight} alt={product.previewAlt} /> : <img src={product.preview} width={product.previewWidth} height={product.previewHeight} alt={product.previewAlt} />}</a>
           </section>
         ))}
       </div>
