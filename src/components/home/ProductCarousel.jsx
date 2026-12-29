@@ -43,8 +43,8 @@ export const ECOSYSTEM_PRODUCTS = [
     href: "https://clawen.gauas.com",
     external: true,
     icon: "/assets/products/clawen-icon.png",
-    preview: "/assets/products/clawen-showcase.webp",
-    video: "/assets/products/clawen-showcase.mp4",
+    preview: "/assets/products/clawen-showcase.webp?v=2",
+    video: "/assets/products/clawen-showcase.mp4?v=2",
     previewAlt: "Clawen desktop AI workspace, visual agent office and six animated team mascots",
     authors: [
       {
