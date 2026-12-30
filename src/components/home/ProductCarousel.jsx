@@ -41,6 +41,7 @@ export const ECOSYSTEM_PRODUCTS = [
     description:
       "A desktop workspace for AI agents. Coordinate your team, chat with local AI coding providers, and follow task activity in a visual office.",
     href: "https://clawen.gauas.com",
+    githubUrl: "https://github.com/tnqbao/clawen",
     external: true,
     icon: "/assets/products/clawen-icon.png",
     preview: "/assets/products/clawen-showcase.webp?v=2",
